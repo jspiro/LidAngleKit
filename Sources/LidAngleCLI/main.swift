@@ -275,10 +275,26 @@ func everySecond(_ t: Double) {
   recorder?.wallClock(at: t, accelReports: statAccel, gyroReports: statGyro)
 }
 
-func jitter() -> Double {
-  guard recent.count > 1 else { return 0 }
+/// Keeps the last two seconds of a resting angle for the jitter figure. The window starts again
+/// when there is no angle, when anything turns, and when the angle has crept half a degree from
+/// the window's start, so a lid that moved is never counted as jitter.
+func noteForJitter(_ angle: Double?) {
+  guard let angle, estimator.atRest else {
+    recent.removeAll()
+    return
+  }
+  if let first = recent.first, abs(angle - first) > 0.5 { recent.removeAll() }
+  recent.append(angle)
+  if recent.count > 20 { recent.removeFirst() }
+}
+
+/// The spread of the resting angle, once there is a second of it to go by.
+func jitterText() -> String {
+  guard recent.count >= 10 else { return "jitter when at rest" }
   let mean = recent.reduce(0, +) / Double(recent.count)
-  return (recent.map { ($0 - mean) * ($0 - mean) }.reduce(0, +) / Double(recent.count)).squareRoot()
+  let spread = (recent.map { ($0 - mean) * ($0 - mean) }.reduce(0, +) / Double(recent.count))
+    .squareRoot()
+  return String(format: "jitter ±%.2f°", spread)
 }
 
 // MARK: Live view
@@ -349,8 +365,8 @@ func detailLines() -> [String] {
       format: "hinge axis %+.0f°/s   roll %+.1f°/s   turning on the spot %+.1f°/s",
       estimator.pitchRate, estimator.rollRate, estimator.yawRate),
     String(
-      format: "rate %d/s, measured %.0f   cpu %.1f%%   jitter ±%.2f°   \(gyro)",
-      rate, measuredRate, cpuPercent, jitter()),
+      format: "rate %d/s, measured %.0f   cpu %.1f%%   \(jitterText())   \(gyro)",
+      rate, measuredRate, cpuPercent),
   ]
 }
 
@@ -425,9 +441,8 @@ func draw() {
   if let a = estimator.angle, !setupOn {
     minA = min(minA, a)
     maxA = max(maxA, a)
-    recent.append(a)
-    if recent.count > 20 { recent.removeFirst() }
   }
+  if !setupOn { noteForJitter(estimator.angle) }
   if tty {
     let lines = setupOn ? setupFrame() : frame()
     print(

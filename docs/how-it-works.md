@@ -222,6 +222,6 @@ kept, and the angle followed the lid up.
 
 `--rate`, or `+` and `-` in the live view, sets how often the sensors report: 5, 10, 20, 50, 100 or
 200 times a second. The status line shows the rate asked for, the rate measured, lidangle's CPU use
-and the jitter of the angle over the last two seconds, so rates can be compared. The live view
-redraws ten times a second at every rate, and that redraw is part of the CPU figure. The thresholds
-above were measured at 100.
+and the jitter of the angle over the last two seconds at rest, so rates can be compared. The live
+view redraws ten times a second at every rate, and that redraw is part of the CPU figure. The
+thresholds above were measured at 100.
