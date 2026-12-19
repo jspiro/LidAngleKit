@@ -283,11 +283,12 @@ func jitter() -> Double {
 
 // MARK: Live view
 
+// The bar ends at 135°, the furthest any MacBook lid opens.
 func bar(_ a: Double) -> String {
   let w = 50
-  let pos = min(w, max(0, Int((a / 180 * Double(w)).rounded())))
+  let pos = min(w, max(0, Int((a / LidConfig.maxStop * Double(w)).rounded())))
   return "0° [" + String(repeating: "█", count: pos) + String(repeating: "·", count: w - pos)
-    + "] 180°"
+    + String(format: "] %.0f°", LidConfig.maxStop)
 }
 
 // Side view: the base runs right from the hinge, the lid swings up from it.
@@ -296,7 +297,7 @@ func sideView(_ a: Double) -> [String] {
   let hinge = 22
   var grid = [[Character]](repeating: [Character](repeating: " ", count: 46), count: h + 1)
   for c in hinge...(hinge + 20) { grid[h][c] = "═" }
-  let rad = min(180, max(0, a)) * .pi / 180
+  let rad = min(LidConfig.maxStop, max(0, a)) * .pi / 180
   for r in 1...(h * 2) {
     let d = Double(r) / 2
     let col = hinge + Int((2.2 * d * cos(rad)).rounded())
