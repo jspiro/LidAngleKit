@@ -60,7 +60,7 @@ Add the package to your `Package.swift`, or in Xcode with File, Add Package Depe
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/jspiro/LidAngleKit.git", branch: "main")
+  .package(url: "https://github.com/jspiro/LidAngleKit.git", from: "0.1.0-beta.1")
 ],
 targets: [
   .target(

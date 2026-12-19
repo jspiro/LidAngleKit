@@ -15,6 +15,7 @@ swift format lint --strict --recursive Sources Tests Package.swift
 ```
 
 - All four must pass. Never disable a rule or weaken a test to get there.
+- CI (`.github/workflows/ci.yml`) runs only the build and the tests, so run the linters yourself.
 - `swiftlint` checks one thing: no function has a cyclomatic complexity above 8.
 - Lines wrap at 100 columns, in code and in docs.
 

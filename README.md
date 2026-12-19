@@ -1,5 +1,7 @@
 # LidAngleKit
 
+[![CI](https://github.com/jspiro/LidAngleKit/actions/workflows/ci.yml/badge.svg)](https://github.com/jspiro/LidAngleKit/actions/workflows/ci.yml)
+
 A MacBook's lid angle, in Swift. It reads the lid angle sensor on a Mac that has one, and estimates
 the angle from the accelerometer and gyroscope in the lid on a Mac that doesn't.
 
@@ -15,7 +17,7 @@ them, and gives an app one interface for both kinds of Mac.
 
 ## Status
 
-A working prototype, checked on one Mac of each kind:
+A beta, `0.1.0-beta.1`. It is a working prototype, checked on one Mac of each kind:
 
 | Model | Lid angle sensor | The angle comes from |
 |---|---|---|
@@ -48,7 +50,7 @@ swift run lidangle --help
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/jspiro/LidAngleKit.git", branch: "main")
+  .package(url: "https://github.com/jspiro/LidAngleKit.git", from: "0.1.0-beta.1")
 ]
 ```
 
@@ -91,6 +93,8 @@ swift test
 swiftlint --strict         # brew install swiftlint
 swift format lint --strict --recursive Sources Tests Package.swift
 ```
+
+CI builds and runs the tests on each push and pull request. The two linters run locally.
 
 ## Credits
 
