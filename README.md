@@ -5,6 +5,11 @@
 A MacBook's lid angle, in Swift. It reads the lid angle sensor on a Mac that has one, and estimates
 the angle from the accelerometer and gyroscope in the lid on a Mac that doesn't.
 
+<img src="docs/live-view.png" width="560"
+  alt="The lidangle live view: the angle, a bar from 0 to 135 degrees, a side view, and events">
+
+`swift run lidangle` shows the angle live, on a Mac17,11 here.
+
 ## Why
 
 Many MacBooks have a lid angle sensor, and tools such as
