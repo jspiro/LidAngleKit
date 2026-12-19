@@ -44,7 +44,7 @@ real movement, and every change is judged on recordings. Work in this order.
    the result down before changing anything. Report misses as they are.
 8. **Write it up.** The rule and its figures go in `docs/how-it-works.md`, the recording in
    `docs/recordings.md`, what it still gets wrong in the README's Limits, and what was tried and
-   dropped in `docs/ideas.md`.
+   dropped in `docs/ideas.md`. Add what was learned to `RESEARCH.md`, in order.
 
 ### What counts as the truth
 
@@ -86,6 +86,10 @@ Mac and not at the screen, so the script speaks.
 - Don't ask for a move that closes the lid unless the sleep is the point. If the Mac will sleep,
   give the instructions for after the wake before it sleeps, and wait five seconds after the wake
   before speaking.
+- While the person holds a position they can't see the end of, such as a shut lid, count aloud
+  until it is over.
+- When the person asks for a step in their own words, keep it. Don't drop it because the answer
+  wasn't one of the offered choices.
 - On another Mac, show the instructions in a terminal there as well as speaking them.
 - Read the recording against the marks afterwards. People act early or do something else. Work
   out what happened from the data, and say so when the test didn't run as written.

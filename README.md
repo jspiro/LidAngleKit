@@ -13,6 +13,9 @@ It is a Swift package with two parts:
 - `lidangle`, a command line front end for it: a live view, plain lines for other programs, a setup
   step, recording and replay.
 
+[Research notes](RESEARCH.md) tells how it was worked out: the tests, the heuristics, and what was
+tried and dropped.
+
 ## Status
 
 This is a working prototype, shared as a demonstration.
