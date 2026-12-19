@@ -244,7 +244,7 @@ drifted 1.2 degrees, so the rule gave nothing to the lid that wasn't the lid's.
 - Two models were checked, one Mac of each, on one desk and one lap.
 - The interface is undocumented, and one call isn't in Apple's public headers.
 
-Each has an issue. The README's [Limits](README.md#limits) has the full list.
+Each has an issue. [Accuracy and limits](docs/limits.md) has the full list.
 
 ## How far to trust it
 

@@ -43,7 +43,7 @@ real movement, and every change is judged on recordings. Work in this order.
 7. **Check it on a run it has never seen.** Freeze the build, record a new guided test, and write
    the result down before changing anything. Report misses as they are.
 8. **Write it up.** The rule and its figures go in `docs/how-it-works.md`, the recording in
-   `docs/recordings.md`, what it still gets wrong in the README's Limits, and what was tried and
+   `docs/recordings.md`, what it still gets wrong in `docs/limits.md`, and what was tried and
    dropped in `docs/ideas.md`. Add what was learned to `RESEARCH.md`, in order.
 
 ### What counts as the truth
