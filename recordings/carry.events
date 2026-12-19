@@ -1,0 +1,11 @@
+   0.70  event partly-open
+  25.80  event closed
+  35.80  event partly-open
+  60.80  error base-moving: The Mac is being moved. The angle comes back when it settles.
+  65.30  ok
+  71.20  error base-moving: The Mac is being moved. The angle comes back when it settles.
+  75.40  ok
+  90.20  event open-full
+  98.40  event partly-open
+ 108.90  error base-moving: The Mac is being moved. The angle comes back when it settles.
+ 114.90  ok

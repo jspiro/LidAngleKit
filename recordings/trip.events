@@ -1,0 +1,17 @@
+   0.70  event partly-open
+   1.40  event open-full
+   4.00  event partly-open
+   8.00  event closed
+   9.70  learned lid-sensor-trip 2.3
+  14.90  event partly-open
+  19.40  event open-full
+  22.30  learned lid-stop 131
+  25.00  event partly-open
+  27.60  event closed
+  29.10  learned lid-sensor-trip 2.3
+  35.50  event partly-open
+  42.70  event open-full
+  48.30  event partly-open
+  49.70  event closed
+  57.70  event partly-open
+  58.70  event open-full

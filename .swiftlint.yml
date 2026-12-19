@@ -1,0 +1,10 @@
+# Only the complexity cap. No function may have a cyclomatic complexity above 8.
+only_rules:
+  - cyclomatic_complexity
+cyclomatic_complexity:
+  warning: 8
+  error: 8
+  ignores_case_statements: false
+included:
+  - Sources
+  - Tests
